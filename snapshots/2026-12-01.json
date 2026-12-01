@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-01",
+  "tabs": {
+    "行业板块": [
+      {
+        "plate_id": "16847921",
+        "plate_name": "稀土磁材",
+        "core_avg_pcp": 0.07605344767142856,
+        "top10_stocks": [
+          {
+            "name": "中科磁业",
+            "symbol": "301141.SZ",
+            "change_percent": 0.2
+          },
+          {
+            "name": "银河磁体",
+            "symbol": "300127.SZ",
+            "change_percent": 0.1926331508
+          },
+          {
+            "name": "大地熊",
+            "symbol": "688077.SS",
+            "change_percent": 0.1738299904
+          },
+          {
+            "name": "金力永磁",
+            "symbol": "300748.SZ",
+            "change_percent": 0.1456055969
+          },
+          {
+            "name": "英思特",
+            "symbol": "301622.SZ",
+            "change_percent": 0.1423550088
+          },
+          {
+            "name": "三川智慧",
+            "symbol": "300066.SZ",
+            "change_percent": 0.1116751269
+          },
+          {
+            "name": "北矿科技",
+            "symbol": "600980.SS",
+            "change_percent": 0.1001821494
+          },
+          {
+            "name": "北方稀土",
+            "symbol": "600111.SS",
+            "change_percent": 0.1000921093
+          },
+          {
+            "name": "中稀有色",
+            "symbol": "600259.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "宁波韵升",
+            "symbol": "600366.SS",
+            "change_percent": 0.1
+          }
+        ],
+        "constituent_count": 52,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "19676882",
+        "plate_name": "有色 · 钨",
+        "core_avg_pcp": 0.03273135593,
+        "top10_stocks": [
+          {
+            "name": "中稀有色",
+            "symbol": "600259.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "厦门钨业",
+            "symbol": "600549.SS",
+            "change_percent": 0.0814622913
+          },
+          {
+            "name": "翔鹭钨业",
+            "symbol": "002842.SZ",
+            "change_percent": 0.0786006361
+          },
+          {
+            "name": "章源钨业",
+            "symbol": "002378.SZ",
+            "change_percent": 0.0451807229
+          },
+          {
+            "name": "中钨高新",
+            "symbol": "000657.SZ",
+            "change_percent": 0.0414959016
+          },
+          {
+            "name": "格林美",
+            "symbol": "002340.SZ",
+            "change_percent": 0.0257352941
+          },
+          {
+            "name": "大中矿业",
+            "symbol": "001203.SZ",
+            "change_percent": 0.0102236422
+          },
+          {
+            "name": "新金路",
+            "symbol": "000510.SZ",
+            "change_percent": 0.0093131548
+          },
+          {
+            "name": "锡业股份",
+            "symbol": "000960.SZ",
+            "change_percent": 0.0018578727
+          },
+          {
+            "name": "中金岭南",
+            "symbol": "000060.SZ",
+            "change_percent": 0.0
+          }
+        ],
+        "constituent_count": 17,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "20031694",
+        "plate_name": "草铵膦",
+        "core_avg_pcp": 0.02495892888571429,
+        "top10_stocks": [
+          {
+            "name": "红太阳",
+            "symbol": "000525.SZ",
+            "change_percent": 0.1004672897
+          },
+          {
+            "name": "辉丰股份",
+            "symbol": "002496.SZ",
+            "change_percent": 0.0479041916
+          },
+          {
+            "name": "新 和 成",
+            "symbol": "002001.SZ",
+            "change_percent": 0.0300360433
+          },
+          {
+            "name": "利民股份",
+            "symbol": "002734.SZ",
+            "change_percent": 0.0294117647
+          },
+          {
+            "name": "利尔化学",
+            "symbol": "002258.SZ",
+            "change_percent": 0.012997563
+          },
+          {
+            "name": "长青股份",
+            "symbol": "002391.SZ",
+            "change_percent": 0.0088691796
+          },
+          {
+            "name": "安道麦A",
+            "symbol": "000553.SZ",
+            "change_percent": 0.0024096386
+          },
+          {
+            "name": "诺 普 信",
+            "symbol": "002215.SZ",
+            "change_percent": 0.0
+          },
+          {
+            "name": "江山股份",
+            "symbol": "600389.SS",
+            "change_percent": -0.0056457304
+          },
+          {
+            "name": "新安股份",
+            "symbol": "600596.SS",
+            "change_percent": -0.0090322581
+          }
+        ],
+        "constituent_count": 11,
+        "skipped_no_data": 0
+      }
+    ],
+    "概念板块": [
+      {
+        "plate_id": "39640329",
+        "plate_name": "镨钕",
+        "core_avg_pcp": 0.080946553125,
+        "top10_stocks": [
+          {
+            "name": "三川智慧",
+            "symbol": "300066.SZ",
+            "change_percent": 0.1116751269
+          },
+          {
+            "name": "北方稀土",
+            "symbol": "600111.SS",
+            "change_percent": 0.1000921093
+          },
+          {
+            "name": "中稀有色",
+            "symbol": "600259.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "盛和资源",
+            "symbol": "600392.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "中国稀土",
+            "symbol": "000831.SZ",
+            "change_percent": 0.0998988366
+          },
+          {
+            "name": "包钢股份",
+            "symbol": "600010.SS",
+            "change_percent": 0.085106383
+          },
+          {
+            "name": "华宏科技",
+            "symbol": "002645.SZ",
+            "change_percent": 0.0530421217
+          },
+          {
+            "name": "盛新锂能",
+            "symbol": "002240.SZ",
+            "change_percent": -0.0022421525
+          }
+        ],
+        "constituent_count": 8,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "55911454",
+        "plate_name": "河北自贸区",
+        "core_avg_pcp": 0.03661765396666667,
+        "top10_stocks": [
+          {
+            "name": "*ST华幸",
+            "symbol": "600340.SS",
+            "change_percent": 0.1028037383
+          },
+          {
+            "name": "唐山港",
+            "symbol": "601000.SS",
+            "change_percent": 0.0098425197
+          },
+          {
+            "name": "秦港股份",
+            "symbol": "601326.SS",
+            "change_percent": -0.0027932961
+          }
+        ],
+        "constituent_count": 3,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "24949522",
+        "plate_name": "住房租赁",
+        "core_avg_pcp": 0.020497528466666668,
+        "top10_stocks": [
+          {
+            "name": "万  科Ａ",
+            "symbol": "000002.SZ",
+            "change_percent": 0.1013986014
+          },
+          {
+            "name": "*ST皇庭",
+            "symbol": "000056.SZ",
+            "change_percent": 0.0904522613
+          },
+          {
+            "name": "深物业A",
+            "symbol": "000011.SZ",
+            "change_percent": 0.073964497
+          },
+          {
+            "name": "金地集团",
+            "symbol": "600383.SS",
+            "change_percent": 0.0483870968
+          },
+          {
+            "name": "滨江集团",
+            "symbol": "002244.SZ",
+            "change_percent": 0.036088475
+          },
+          {
+            "name": "我爱我家",
+            "symbol": "000560.SZ",
+            "change_percent": 0.03515625
+          },
+          {
+            "name": "保利发展",
+            "symbol": "600048.SS",
+            "change_percent": 0.0314341847
+          },
+          {
+            "name": "新城控股",
+            "symbol": "601155.SS",
+            "change_percent": 0.0277777778
+          },
+          {
+            "name": "招商蛇口",
+            "symbol": "001979.SZ",
+            "change_percent": 0.0175913396
+          },
+          {
+            "name": "世联行",
+            "symbol": "002285.SZ",
+            "change_percent": 0.0175438596
+          }
+        ],
+        "constituent_count": 23,
+        "skipped_no_data": 0
+      }
+    ],
+    "风格板块": [
+      {
+        "plate_id": "24291465",
+        "plate_name": "复牌股",
+        "core_avg_pcp": 0.01855109632857143,
+        "top10_stocks": [
+          {
+            "name": "ST沐邦",
+            "symbol": "603398.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "青海春天",
+            "symbol": "600381.SS",
+            "change_percent": 0.0995260664
+          },
+          {
+            "name": "ST大烨",
+            "symbol": "300670.SZ",
+            "change_percent": 0.0471204188
+          },
+          {
+            "name": "东尼电子",
+            "symbol": "603595.SS",
+            "change_percent": 0.0185185185
+          },
+          {
+            "name": "ST节能",
+            "symbol": "000820.SZ",
+            "change_percent": 0.0044843049
+          },
+          {
+            "name": "山鹰国际",
+            "symbol": "600567.SS",
+            "change_percent": -0.0550458716
+          },
+          {
+            "name": "珠免集团",
+            "symbol": "600185.SS",
+            "change_percent": -0.0847457627
+          }
+        ],
+        "constituent_count": 7,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "24898553",
+        "plate_name": "ST股",
+        "core_avg_pcp": 0.005765179521666666,
+        "top10_stocks": [
+          {
+            "name": "*ST华幸",
+            "symbol": "600340.SS",
+            "change_percent": 0.1028037383
+          },
+          {
+            "name": "ST洲际",
+            "symbol": "600759.SS",
+            "change_percent": 0.1017964072
+          },
+          {
+            "name": "*ST亚士",
+            "symbol": "603378.SS",
+            "change_percent": 0.1015384615
+          },
+          {
+            "name": "*ST联翔",
+            "symbol": "603272.SS",
+            "change_percent": 0.1002506266
+          },
+          {
+            "name": "ST沐邦",
+            "symbol": "603398.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "*ST正平",
+            "symbol": "603843.SS",
+            "change_percent": 0.099756691
+          },
+          {
+            "name": "*ST中岩",
+            "symbol": "002542.SZ",
+            "change_percent": 0.0973451327
+          },
+          {
+            "name": "*ST西旅",
+            "symbol": "000610.SZ",
+            "change_percent": 0.0938511327
+          },
+          {
+            "name": "*ST皇庭",
+            "symbol": "000056.SZ",
+            "change_percent": 0.0904522613
+          },
+          {
+            "name": "*ST发展",
+            "symbol": "000838.SZ",
+            "change_percent": 0.0863309353
+          }
+        ],
+        "constituent_count": 180,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "15270174",
+        "plate_name": "高股息",
+        "core_avg_pcp": 0.0026757987145038173,
+        "top10_stocks": [
+          {
+            "name": "万  科Ａ",
+            "symbol": "000002.SZ",
+            "change_percent": 0.1013986014
+          },
+          {
+            "name": "中国外运",
+            "symbol": "601598.SS",
+            "change_percent": 0.0433526012
+          },
+          {
+            "name": "晋控煤业",
+            "symbol": "601001.SS",
+            "change_percent": 0.0335195531
+          },
+          {
+            "name": "陕西煤业",
+            "symbol": "601225.SS",
+            "change_percent": 0.0298452469
+          },
+          {
+            "name": "百川能源",
+            "symbol": "600681.SS",
+            "change_percent": 0.0273556231
+          },
+          {
+            "name": "华域汽车",
+            "symbol": "600741.SS",
+            "change_percent": 0.0261437908
+          },
+          {
+            "name": "中国石化",
+            "symbol": "600028.SS",
+            "change_percent": 0.024911032
+          },
+          {
+            "name": "鄂尔多斯",
+            "symbol": "600295.SS",
+            "change_percent": 0.0226804124
+          },
+          {
+            "name": "江苏金租",
+            "symbol": "600901.SS",
+            "change_percent": 0.0219072165
+          },
+          {
+            "name": "雅戈尔",
+            "symbol": "600177.SS",
+            "change_percent": 0.0209944751
+          }
+        ],
+        "constituent_count": 131,
+        "skipped_no_data": 0
+      }
+    ]
+  }
+}
