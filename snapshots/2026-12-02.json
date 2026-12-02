@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-02",
+  "tabs": {
+    "行业板块": [
+      {
+        "plate_id": "16853682",
+        "plate_name": "国产软件",
+        "core_avg_pcp": 0.043911066629661,
+        "top10_stocks": [
+          {
+            "name": "创意信息",
+            "symbol": "300366.SZ",
+            "change_percent": 0.2003338898
+          },
+          {
+            "name": "飞利信",
+            "symbol": "300287.SZ",
+            "change_percent": 0.2
+          },
+          {
+            "name": "先进数通",
+            "symbol": "300541.SZ",
+            "change_percent": 0.2
+          },
+          {
+            "name": "山石网科",
+            "symbol": "688030.SS",
+            "change_percent": 0.1997177135
+          },
+          {
+            "name": "绿盟科技",
+            "symbol": "300369.SZ",
+            "change_percent": 0.1680327869
+          },
+          {
+            "name": "安恒信息",
+            "symbol": "688023.SS",
+            "change_percent": 0.1486810552
+          },
+          {
+            "name": "东方国信",
+            "symbol": "300166.SZ",
+            "change_percent": 0.1384317522
+          },
+          {
+            "name": "安博通",
+            "symbol": "688168.SS",
+            "change_percent": 0.1093283582
+          },
+          {
+            "name": "润和软件",
+            "symbol": "300339.SZ",
+            "change_percent": 0.1070259381
+          },
+          {
+            "name": "数字认证",
+            "symbol": "300579.SZ",
+            "change_percent": 0.1053078556
+          }
+        ],
+        "constituent_count": 244,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "19426649",
+        "plate_name": "PCB板",
+        "core_avg_pcp": 0.035434475409433966,
+        "top10_stocks": [
+          {
+            "name": "方邦股份",
+            "symbol": "688020.SS",
+            "change_percent": 0.199943757
+          },
+          {
+            "name": "南亚新材",
+            "symbol": "688519.SS",
+            "change_percent": 0.1234042553
+          },
+          {
+            "name": "方正科技",
+            "symbol": "600601.SS",
+            "change_percent": 0.1005586592
+          },
+          {
+            "name": "合锻智能",
+            "symbol": "603011.SS",
+            "change_percent": 0.1000641437
+          },
+          {
+            "name": "骏亚科技",
+            "symbol": "603386.SS",
+            "change_percent": 0.1000581734
+          },
+          {
+            "name": "华工科技",
+            "symbol": "000988.SZ",
+            "change_percent": 0.0999721913
+          },
+          {
+            "name": "兴森科技",
+            "symbol": "002436.SZ",
+            "change_percent": 0.099901736
+          },
+          {
+            "name": "中京电子",
+            "symbol": "002579.SZ",
+            "change_percent": 0.0806763285
+          },
+          {
+            "name": "天承科技",
+            "symbol": "688603.SS",
+            "change_percent": 0.0751898734
+          },
+          {
+            "name": "久日新材",
+            "symbol": "688199.SS",
+            "change_percent": 0.0730365183
+          }
+        ],
+        "constituent_count": 124,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "22114510",
+        "plate_name": "玻纤",
+        "core_avg_pcp": 0.03011739927272727,
+        "top10_stocks": [
+          {
+            "name": "宏和科技",
+            "symbol": "603256.SS",
+            "change_percent": 0.0606287425
+          },
+          {
+            "name": "再升科技",
+            "symbol": "603601.SS",
+            "change_percent": 0.0377622378
+          },
+          {
+            "name": "卓郎智能",
+            "symbol": "600545.SS",
+            "change_percent": 0.0348432056
+          },
+          {
+            "name": "国际复材",
+            "symbol": "301526.SZ",
+            "change_percent": 0.0337361531
+          },
+          {
+            "name": "金安国纪",
+            "symbol": "002636.SZ",
+            "change_percent": 0.0297205909
+          },
+          {
+            "name": "平安电工",
+            "symbol": "001359.SZ",
+            "change_percent": 0.0255664421
+          },
+          {
+            "name": "山东玻纤",
+            "symbol": "605006.SS",
+            "change_percent": 0.025
+          },
+          {
+            "name": "九鼎新材",
+            "symbol": "002201.SZ",
+            "change_percent": 0.0244233379
+          },
+          {
+            "name": "中国巨石",
+            "symbol": "600176.SS",
+            "change_percent": 0.0227272727
+          },
+          {
+            "name": "长海股份",
+            "symbol": "300196.SZ",
+            "change_percent": 0.0184528034
+          }
+        ],
+        "constituent_count": 12,
+        "skipped_no_data": 0
+      }
+    ],
+    "概念板块": [
+      {
+        "plate_id": "70267282",
+        "plate_name": "超节点",
+        "core_avg_pcp": 0.066731512553125,
+        "top10_stocks": [
+          {
+            "name": "先进数通",
+            "symbol": "300541.SZ",
+            "change_percent": 0.2
+          },
+          {
+            "name": "燧原科技",
+            "symbol": "688801.SS",
+            "change_percent": 0.1999949227
+          },
+          {
+            "name": "华丰科技",
+            "symbol": "688629.SS",
+            "change_percent": 0.1594202899
+          },
+          {
+            "name": "润和软件",
+            "symbol": "300339.SZ",
+            "change_percent": 0.1070259381
+          },
+          {
+            "name": "神州数码",
+            "symbol": "000034.SZ",
+            "change_percent": 0.1000420345
+          },
+          {
+            "name": "东华软件",
+            "symbol": "002065.SZ",
+            "change_percent": 0.1
+          },
+          {
+            "name": "华工科技",
+            "symbol": "000988.SZ",
+            "change_percent": 0.0999721913
+          },
+          {
+            "name": "恒为科技",
+            "symbol": "603496.SS",
+            "change_percent": 0.0999020568
+          },
+          {
+            "name": "沐曦股份",
+            "symbol": "688802.SS",
+            "change_percent": 0.0931034483
+          },
+          {
+            "name": "烽火通信",
+            "symbol": "600498.SS",
+            "change_percent": 0.0912173618
+          }
+        ],
+        "constituent_count": 34,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "93940082",
+        "plate_name": "华为盘古",
+        "core_avg_pcp": 0.06119615685454544,
+        "top10_stocks": [
+          {
+            "name": "先进数通",
+            "symbol": "300541.SZ",
+            "change_percent": 0.2
+          },
+          {
+            "name": "拓维信息",
+            "symbol": "002261.SZ",
+            "change_percent": 0.0999641705
+          },
+          {
+            "name": "赛意信息",
+            "symbol": "300687.SZ",
+            "change_percent": 0.0868544601
+          },
+          {
+            "name": "电科数字",
+            "symbol": "600850.SS",
+            "change_percent": 0.07890625
+          },
+          {
+            "name": "软通动力",
+            "symbol": "301236.SZ",
+            "change_percent": 0.0737120211
+          },
+          {
+            "name": "梦网科技",
+            "symbol": "002123.SZ",
+            "change_percent": 0.0406386067
+          },
+          {
+            "name": "万达信息",
+            "symbol": "300168.SZ",
+            "change_percent": 0.0396270396
+          },
+          {
+            "name": "视觉中国",
+            "symbol": "000681.SZ",
+            "change_percent": 0.0208933718
+          },
+          {
+            "name": "捷成股份",
+            "symbol": "300182.SZ",
+            "change_percent": 0.0157480315
+          },
+          {
+            "name": "酷特智能",
+            "symbol": "300840.SZ",
+            "change_percent": 0.0135617416
+          }
+        ],
+        "constituent_count": 11,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "95687070",
+        "plate_name": "算力一体机",
+        "core_avg_pcp": 0.06115135656585366,
+        "top10_stocks": [
+          {
+            "name": "先进数通",
+            "symbol": "300541.SZ",
+            "change_percent": 0.2
+          },
+          {
+            "name": "润和软件",
+            "symbol": "300339.SZ",
+            "change_percent": 0.1070259381
+          },
+          {
+            "name": "神州数码",
+            "symbol": "000034.SZ",
+            "change_percent": 0.1000420345
+          },
+          {
+            "name": "宏川智慧",
+            "symbol": "002930.SZ",
+            "change_percent": 0.1
+          },
+          {
+            "name": "拓维信息",
+            "symbol": "002261.SZ",
+            "change_percent": 0.0999641705
+          },
+          {
+            "name": "恒为科技",
+            "symbol": "603496.SS",
+            "change_percent": 0.0999020568
+          },
+          {
+            "name": "云从科技",
+            "symbol": "688327.SS",
+            "change_percent": 0.0922063666
+          },
+          {
+            "name": "烽火通信",
+            "symbol": "600498.SS",
+            "change_percent": 0.0912173618
+          },
+          {
+            "name": "首都在线",
+            "symbol": "300846.SZ",
+            "change_percent": 0.0743955363
+          },
+          {
+            "name": "软通动力",
+            "symbol": "301236.SZ",
+            "change_percent": 0.0737120211
+          }
+        ],
+        "constituent_count": 41,
+        "skipped_no_data": 0
+      }
+    ],
+    "风格板块": [
+      {
+        "plate_id": "17428174",
+        "plate_name": "强势人气股",
+        "core_avg_pcp": 0.025860985104081635,
+        "top10_stocks": [
+          {
+            "name": "东方海洋",
+            "symbol": "002086.SZ",
+            "change_percent": 0.1011764706
+          },
+          {
+            "name": "大晟文化",
+            "symbol": "600892.SS",
+            "change_percent": 0.1006711409
+          },
+          {
+            "name": "顺灏股份",
+            "symbol": "002565.SZ",
+            "change_percent": 0.1005128205
+          },
+          {
+            "name": "常山北明",
+            "symbol": "000158.SZ",
+            "change_percent": 0.1001082251
+          },
+          {
+            "name": "证通电子",
+            "symbol": "002197.SZ",
+            "change_percent": 0.1001064963
+          },
+          {
+            "name": "鹿山新材",
+            "symbol": "603051.SS",
+            "change_percent": 0.1000794281
+          },
+          {
+            "name": "东方嘉盛",
+            "symbol": "002889.SZ",
+            "change_percent": 0.1000735835
+          },
+          {
+            "name": "骏亚科技",
+            "symbol": "603386.SS",
+            "change_percent": 0.1000581734
+          },
+          {
+            "name": "东方环宇",
+            "symbol": "603706.SS",
+            "change_percent": 0.1000490436
+          },
+          {
+            "name": "华胜天成",
+            "symbol": "600410.SS",
+            "change_percent": 0.1
+          }
+        ],
+        "constituent_count": 99,
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "13011026",
+        "plate_name": "高价股",
+        "core_avg_pcp": 0.02273069355696202,
+        "top10_stocks": [
+          {
+            "name": "鸿富诚",
+            "symbol": "301716.SZ",
+            "change_percent": 0.1336919819
+          },
+          {
+            "name": "长飞光纤",
+            "symbol": "601869.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "光迅科技",
+            "symbol": "002281.SZ",
+            "change_percent": 0.0999620277
+          },
+          {
+            "name": "深信服",
+            "symbol": "300454.SZ",
+            "change_percent": 0.0734265734
+          },
+          {
+            "name": "精测电子",
+            "symbol": "300567.SZ",
+            "change_percent": 0.0711011086
+          },
+          {
+            "name": "深南电路",
+            "symbol": "002916.SZ",
+            "change_percent": 0.0683329974
+          },
+          {
+            "name": "欧陆通",
+            "symbol": "300870.SZ",
+            "change_percent": 0.0623017903
+          },
+          {
+            "name": "矽电股份",
+            "symbol": "301629.SZ",
+            "change_percent": 0.0611228412
+          },
+          {
+            "name": "罗博特科",
+            "symbol": "300757.SZ",
+            "change_percent": 0.0584081919
+          },
+          {
+            "name": "中富电路",
+            "symbol": "300814.SZ",
+            "change_percent": 0.0569033531
+          }
+        ],
+        "constituent_count": 82,
+        "skipped_no_data": 3
+      },
+      {
+        "plate_id": "24291465",
+        "plate_name": "复牌股",
+        "core_avg_pcp": 0.02143659311111111,
+        "top10_stocks": [
+          {
+            "name": "创意信息",
+            "symbol": "300366.SZ",
+            "change_percent": 0.2003338898
+          },
+          {
+            "name": "东尼电子",
+            "symbol": "603595.SS",
+            "change_percent": 0.1
+          },
+          {
+            "name": "ST沐邦",
+            "symbol": "603398.SS",
+            "change_percent": 0.0662878788
+          },
+          {
+            "name": "青海春天",
+            "symbol": "600381.SS",
+            "change_percent": 0.0323275862
+          },
+          {
+            "name": "ST大烨",
+            "symbol": "300670.SZ",
+            "change_percent": 0.0
+          },
+          {
+            "name": "山鹰国际",
+            "symbol": "600567.SS",
+            "change_percent": 0.0
+          },
+          {
+            "name": "珠免集团",
+            "symbol": "600185.SS",
+            "change_percent": -0.0020576132
+          },
+          {
+            "name": "ST节能",
+            "symbol": "000820.SZ",
+            "change_percent": -0.0044642857
+          },
+          {
+            "name": "ST科蓝",
+            "symbol": "300663.SZ",
+            "change_percent": -0.1994981179
+          }
+        ],
+        "constituent_count": 9,
+        "skipped_no_data": 0
+      }
+    ]
+  }
+}
