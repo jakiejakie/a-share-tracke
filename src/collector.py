@@ -8,328 +8,144 @@ from urllib.parse import urlparse
 import requests
 import exchange_calendars as xcals
 
-
 TZ = ZoneInfo('Asia/Shanghai')
-
 SESSION = requests.Session()
 SESSION.headers.update({
-    'User-Agent': (
-        'Mozilla/5.0 (X11; Linux x86_64) '
-        'AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
-    ),
+    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36',
     'Accept': 'application/json,text/plain,*/*',
-    'Referer': 'https://xuangutong.com.cn/'
+    'Referer': 'https://quote.eastmoney.com/'
 })
-
 
 class FetchError(Exception):
     pass
 
-
-# =========================
-# 通用请求
-# =========================
-
 def get_json(url, params=None):
     last = None
-
     for attempt in range(3):
         try:
-            with requests.Session() as session:
-                session.headers.update({
-                    'User-Agent': (
-                        'Mozilla/5.0 (X11; Linux x86_64) '
-                        'AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
-                    ),
-                    'Accept': 'application/json,text/plain,*/*',
-                    'Connection': 'close'
-                })
-
-                response = session.get(
-                    url,
-                    params=params,
-                    timeout=(8, 18)
-                )
-
-                response.raise_for_status()
-                try:
-                    obj = response.json()
-                except ValueError as exc:
-                    raise ValueError(
-                        f'HTTP {response.status_code}; '
-                        f'Content-Type={response.headers.get("Content-Type", "")}; '
-                        f'响应摘要={response.text[:200]!r}; JSON解析失败'
-                    ) from exc
-
-                if not isinstance(obj, dict):
-                    raise ValueError('返回内容不是JSON对象')
-
-                return obj
-
+            response = SESSION.get(url, params=params, timeout=(10, 25), allow_redirects=True)
+            response.raise_for_status()
+            try:
+                obj = response.json()
+            except ValueError as exc:
+                raise ValueError(f'HTTP {response.status_code}; Content-Type={response.headers.get("Content-Type", "")}; 响应摘要={response.text[:300]!r}') from exc
+            if not isinstance(obj, dict):
+                raise ValueError('返回内容不是JSON对象')
+            return obj
         except (requests.RequestException, ValueError) as exc:
             last = exc
-
             if attempt < 2:
-                time.sleep(
-                    2 ** (attempt + 1) + random.uniform(0, 2)
-                )
-
-    raise FetchError(
-        f'{urlparse(url).netloc}: '
-        f'3次请求均失败，最后错误：{last}'
-    )
-
-
-# =========================
-# 交易日判断
-# =========================
+                time.sleep(2 ** (attempt + 1) + random.uniform(0, 1.5))
+    raise FetchError(f'{urlparse(url).netloc}: 3次请求均失败，最后错误：{last}')
 
 def market_date():
+    """返回最近一个已开市的上交所交易日。"""
     today = datetime.now(TZ).date()
     calendar = xcals.get_calendar('XSHG')
-    return calendar.date_to_session(
-        today.isoformat(), direction='previous'
-    ).date()
-
-
-def plate_market_date():
-    obj = get_json(
-        'https://api-ddc-wscn.xuangubao.com.cn/market/trend',
-        {
-            'fields': 'tick_at,close_px',
-            'prod_code': '000001.SS'
-        }
-    )
-
-    try:
-        lines = obj['data']['candle']['000001.SS']['lines']
-    except (KeyError, TypeError) as exc:
-        raise FetchError('上证指数交易日数据结构异常') from exc
-
-    if not isinstance(lines, list) or not lines:
-        raise FetchError('上证指数交易日数据为空')
-
-    last = lines[-1]
-
-    if not isinstance(last, (list, tuple)) or len(last) < 2:
-        raise FetchError('上证指数最后一条记录格式异常')
-
-    return datetime.fromtimestamp(
-        float(last[0]), TZ
-    ).date()
-
+    return calendar.date_to_session(today.isoformat(), direction='previous').date()
 
 # =========================
-# 板块数据
+# 东方财富板块数据
 # =========================
 
-def rank_ids(typ):
-    obj = get_json(
-        'https://flash-api.xuangubao.com.cn/api/plate/rank',
-        {
-            'field': 'core_avg_pcp',
-            'type': typ
-        }
-    )
+EASTMONEY_LIST = 'https://push2.eastmoney.com/api/qt/clist/get'
+EASTMONEY_HEADERS = {
+    'Referer': 'https://quote.eastmoney.com/',
+    'User-Agent': 'Mozilla/5.0'
+}
 
-    data = obj.get('data')
+def eastmoney_list(params):
+    params = {
+        'pn': '1', 'pz': '10', 'po': '1', 'np': '1',
+        'fltt': '2', 'invt': '2', 'fid': 'f3',
+        'fields': 'f12,f13,f14,f2,f3',
+        'ut': 'bd1d9ddb04089700cf9c27f6f7426281',
+        **params
+    }
+    obj = get_json(EASTMONEY_LIST, params)
+    if obj.get('rc') != 0:
+        raise FetchError(f'Eastmoney返回异常rc={obj.get("rc")}, rt={obj.get("rt")}')
+    data = obj.get('data') or {}
+    rows = data.get('diff') or []
+    if not isinstance(rows, list):
+        raise FetchError('Eastmoney diff字段不是列表')
+    return data, rows
 
-    if not isinstance(data, list) or len(data) < 3:
-        raise FetchError(
-            f'板块rank type={typ}返回不足3个ID或结构异常'
-        )
-
-    return [str(v) for v in data[:3]]
-
-
-def plate_meta(ids):
-    obj = get_json(
-        'https://flash-api.xuangubao.com.cn/api/plate/data',
-        {
-            'fields': 'plate_id,plate_name,core_avg_pcp',
-            'plates': ','.join(ids)
-        }
-    )
-
-    data = obj.get('data')
-
-    if isinstance(data, list):
-        records = data
-    elif isinstance(data, dict):
-        records = list(data.values())
-    else:
-        raise FetchError('plate/data结构异常')
-
-    result = {}
-
-    for rec in records:
-        if not isinstance(rec, dict):
+def rank_plates(fs):
+    data, rows = eastmoney_list({'fs': fs, 'pz': '10'})
+    result = []
+    for row in rows:
+        try:
+            code = str(row['f12'])
+            name = str(row['f14'])
+            change = float(row['f3'])
+            if not code or not name:
+                continue
+            result.append({
+                'plate_id': code,
+                'plate_name': name,
+                # 报告层沿用旧版小数比例口径，例如0.0823表示+8.23%
+                'core_avg_pcp': change / 100.0,
+                'constituent_count': int(data.get('total') or 0),
+                'top10_stocks': [],
+                'skipped_no_data': 0
+            })
+        except (KeyError, TypeError, ValueError):
             continue
+    if len(result) < 10:
+        raise FetchError(f'板块排名有效记录不足10条，实际{len(result)}条')
+    return result[:10]
 
-        pid = str(rec.get('plate_id', ''))
-
-        if pid in ids:
-            result[pid] = rec
-
-    return result
-
-
-def stock_symbols(pid):
-    obj = get_json(
-        'https://flash-api.xuangubao.com.cn/api/plate/plate_set',
-        {
-            'id': pid,
-            'display_premium_stock': 'true'
-        }
-    )
-
-    try:
-        stocks = obj['data']['stocks']
-    except (KeyError, TypeError) as exc:
-        raise FetchError(
-            f'板块{pid}股票列表结构异常'
-        ) from exc
-
-    if not isinstance(stocks, list):
-        raise FetchError(f'板块{pid} stocks结构异常')
-
-    symbols = []
-
-    for item in stocks:
-        symbol = (
-            item.get('symbol')
-            if isinstance(item, dict)
-            else item
-        )
-
-        if symbol:
-            symbols.append(str(symbol))
-
-    return list(dict.fromkeys(symbols))
-
-
-def stock_quotes(symbols):
-    all_rows = []
-
-    for start in range(0, len(symbols), 50):
-        batch = symbols[start:start + 50]
-
-        obj = get_json(
-            'https://flash-api.xuangubao.com.cn/api/stock/data',
-            {
-                'symbols': ','.join(batch),
-                'fields': (
-                    'symbol,stock_chi_name,'
-                    'change_percent,price'
-                ),
-                'strict': 'true'
-            }
-        )
-
-        data = obj.get('data')
-
-        if isinstance(data, list):
-            rows = data
-        elif isinstance(data, dict):
-            rows = list(data.values())
-        else:
-            raise FetchError('stock/data结构异常')
-
-        all_rows.extend(
-            row for row in rows
-            if isinstance(row, dict)
-        )
-
-    return all_rows
-
+def plate_stocks(plate_id):
+    # 请求可能先返回302，requests会自动跟随到push2delay.eastmoney.com
+    data, rows = eastmoney_list({
+        'fs': f'b:{plate_id}+f:!50',
+        'pz': '10'
+    })
+    stocks = []
+    for row in rows:
+        try:
+            code = str(row['f12']).zfill(6)
+            name = str(row['f14'])
+            change = float(row['f3'])
+            if not code or not name:
+                continue
+            stocks.append({
+                'symbol': code,
+                'name': name,
+                'change_percent': change / 100.0
+            })
+        except (KeyError, TypeError, ValueError):
+            continue
+    stocks.sort(key=lambda x: x['change_percent'], reverse=True)
+    return int(data.get('total') or len(stocks)), stocks[:10]
 
 def collect_plates():
-    tabs = {}
+    """采集行业、概念各前10板块；仅为各分类前三板块采集成分股前10。"""
+    tabs = {'行业板块': [], '概念板块': []}
     errors = []
-
-    for tab, typ in (('行业板块', 2), ('概念板块', 1), ('风格板块', 3)):
-        tabs[tab] = []
+    categories = (
+        ('行业板块', 'm:90+t:2+f:!50'),
+        ('概念板块', 'm:90+t:3+f:!50'),
+    )
+    for tab, fs in categories:
         try:
-            tab_ids = rank_ids(typ)
-            meta = plate_meta(tab_ids)
+            plates = rank_plates(fs)
+            tabs[tab] = plates
         except Exception as exc:
-            errors.append(f'{tab}排名或元数据失败：{exc}')
+            errors.append(f'{tab}排名获取失败：{exc}')
             continue
-
-        for pid in tab_ids:
-            rec = meta.get(pid)
-
-            if (
-                not rec
-                or not rec.get('plate_name')
-                or rec.get('core_avg_pcp') is None
-            ):
-                errors.append(
-                    f'{tab} {pid}: plate/data缺少名称或涨幅'
-                )
-                continue
-
+        for plate in plates[:3]:
             try:
-                symbols = stock_symbols(pid)
-                rows = stock_quotes(symbols)
-
-                wanted = set(symbols)
-                valid = {}
-
-                for row in rows:
-                    try:
-                        sym = str(row['symbol'])
-                        pct = float(row['change_percent'])
-                        price = float(row['price'])
-                        name = row.get('stock_chi_name')
-
-                        if (
-                            sym in wanted
-                            and name
-                            and price > 0
-                        ):
-                            valid[sym] = {
-                                'name': str(name),
-                                'symbol': sym,
-                                'change_percent': pct
-                            }
-
-                    except (ValueError, TypeError, KeyError):
-                        continue
-
-                top = sorted(
-                    valid.values(),
-                    key=lambda x: x['change_percent'],
-                    reverse=True
-                )[:10]
-
-                if len(valid) < len(symbols) or not symbols:
-                    errors.append(
-                        f'{tab} {rec["plate_name"]}: 股票行情不完整 '
-                        f'({len(valid)}/{len(symbols)})'
-                    )
-
-                tabs[tab].append({
-                    'plate_id': pid,
-                    'plate_name': str(rec['plate_name']),
-                    'core_avg_pcp': float(rec['core_avg_pcp']),
-                    'top10_stocks': top,
-                    'constituent_count': len(symbols),
-                    'skipped_no_data': len(symbols) - len(valid)
-                })
-
-            except (
-                FetchError,
-                KeyError,
-                TypeError,
-                ValueError
-            ) as exc:
-                errors.append(
-                    f'{tab} {rec["plate_name"]}({pid}): {exc}'
-                )
-
+                total, stocks = plate_stocks(plate['plate_id'])
+                plate['constituent_count'] = total
+                plate['top10_stocks'] = stocks
+                plate['skipped_no_data'] = max(0, min(total, 10) - len(stocks))
+                if not stocks:
+                    errors.append(f'{tab}/{plate["plate_name"]}：成分股列表为空或无法解析')
+            except Exception as exc:
+                errors.append(f'{tab}/{plate["plate_name"]}({plate["plate_id"]})成分股获取失败：{exc}')
     return tabs, errors
-
 
 # =========================
 # ETF日K数据
