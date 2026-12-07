@@ -18,6 +18,31 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      
+      - name: Diagnose Xuangutong connectivity
+        run: |
+          for host in \
+            api-ddc-wscn.xuangubao.com.cn \
+            flash-api.xuangubao.com.cn
+          do
+            echo "========== $host =========="
+
+            echo "--- DNS ---"
+            getent ahosts "$host" || true
+
+            echo "--- HTTPS ---"
+            curl -sS -L \
+              --connect-timeout 10 \
+              --max-time 20 \
+              -o /tmp/response.txt \
+              -w "HTTP: %{http_code}\nRemote IP: %{remote_ip}\n" \
+              "https://$host/" || true
+
+            echo "--- Response ---"
+            head -c 300 /tmp/response.txt 2>/dev/null || true
+            echo
+          done
+
       - name: Collect, report, and send email
         id: tracker
         continue-on-error: true
