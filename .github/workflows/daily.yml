@@ -20,6 +20,49 @@ jobs:
       - run: pip install -r requirements.txt
       
       
+      - name: Test Eastmoney constituents and Kline
+        run: |
+          set +e
+
+          echo "========== Plate stocks =========="
+          curl -sS -G \
+            "https://push2.eastmoney.com/api/qt/clist/get" \
+            --data-urlencode "pn=1" \
+            --data-urlencode "pz=10" \
+            --data-urlencode "po=1" \
+            --data-urlencode "np=1" \
+            --data-urlencode "fltt=2" \
+            --data-urlencode "invt=2" \
+            --data-urlencode "fid=f3" \
+            --data-urlencode "fs=b:BK1568+f:!50" \
+            --data-urlencode "fields=f12,f13,f14,f2,f3" \
+            -H "Referer: https://quote.eastmoney.com/" \
+            -H "User-Agent: Mozilla/5.0" \
+            -o /tmp/stocks.json \
+            -w "\nHTTP: %{http_code}\n"
+
+          head -c 2000 /tmp/stocks.json
+          echo
+
+          echo "========== Corrected Kline =========="
+          curl -sS -G \
+            "https://push2his.eastmoney.com/api/qt/stock/kline/get" \
+            --data-urlencode "secid=1.600519" \
+            --data-urlencode "klt=101" \
+            --data-urlencode "fqt=1" \
+            --data-urlencode "beg=20260101" \
+            --data-urlencode "end=20261231" \
+            --data-urlencode "lmt=10" \
+            --data-urlencode "fields1=f1,f2,f3,f4,f5,f6" \
+            --data-urlencode "fields2=f51,f52,f53,f54,f55,f56,f57" \
+            -H "Referer: https://quote.eastmoney.com/" \
+            -H "User-Agent: Mozilla/5.0" \
+            -o /tmp/kline.json \
+            -w "\nHTTP: %{http_code}\n"
+
+          head -c 2000 /tmp/kline.json
+          echo
+
       
       - name: Test actual market data APIs
         run: |
