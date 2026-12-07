@@ -18,7 +18,42 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+
       
+      - name: Test Eastmoney plate constituents redirect
+        run: |
+          set +e
+
+          for fs_value in "b:BK1568+f:!50" "b:BK1568"; do
+            echo "========== Testing $fs_value =========="
+
+            curl -sS -G -L \
+              --max-redirs 5 \
+              -D /tmp/headers.txt \
+              "https://push2.eastmoney.com/api/qt/clist/get" \
+              --data-urlencode "pn=1" \
+              --data-urlencode "pz=10" \
+              --data-urlencode "po=1" \
+              --data-urlencode "np=1" \
+              --data-urlencode "fltt=2" \
+              --data-urlencode "invt=2" \
+              --data-urlencode "fid=f3" \
+              --data-urlencode "fs=$fs_value" \
+              --data-urlencode "fields=f12,f13,f14,f2,f3" \
+              --data-urlencode "ut=bd1d9ddb04089700cf9c27f6f7426281" \
+              -H "Referer: https://quote.eastmoney.com/" \
+              -H "User-Agent: Mozilla/5.0" \
+              -o /tmp/stocks.json \
+              -w "\nFinal HTTP: %{http_code}\nFinal URL: %{url_effective}\nRemote IP: %{remote_ip}\n"
+
+            echo "--- Response headers ---"
+            grep -iE "HTTP/|location:" /tmp/headers.txt || true
+
+            echo "--- Response body ---"
+            head -c 1500 /tmp/stocks.json
+            echo
+          done
+
       
       - name: Test Eastmoney constituents and Kline
         run: |
