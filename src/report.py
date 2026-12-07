@@ -24,11 +24,10 @@ def compare(today, folder):
             valid = (
                 data.get('date') == path.stem
                 and all(
-                    len(data['tabs'][tab]) == 3
+                    len(data['tabs'][tab]) == 10
                     for tab in (
                         '行业板块',
-                        '概念板块',
-                        '风格板块'
+                        '概念板块'
                     )
                 )
             )
@@ -452,11 +451,12 @@ def render(snapshot, etfs, errors, days, plate_hits, stock_hits):
     out += [
         '## 五、板块完整数据',
         '',
-        '以下为三个分类各前三板块及其涨幅前十股票。',
+        '以下为行业、概念两个分类各前三板块及其涨幅前十股票。',
         ''
     ]
 
-    for tab, items in snapshot['tabs'].items():
+    for tab, all_items in snapshot['tabs'].items():
+        items = all_items[:3]
         out += [
             f'### {tab}',
             ''
