@@ -19,11 +19,14 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       
-      - name: Diagnose Xuangutong connectivity
+      
+      - name: Diagnose market data connectivity
         run: |
           for host in \
             api-ddc-wscn.xuangubao.com.cn \
-            flash-api.xuangubao.com.cn
+            flash-api.xuangubao.com.cn \
+            web.ifzq.gtimg.cn \
+            push2.eastmoney.com
           do
             echo "========== $host =========="
 
@@ -39,7 +42,7 @@ jobs:
               "https://$host/" || true
 
             echo "--- Response ---"
-            head -c 300 /tmp/response.txt 2>/dev/null || true
+            head -c 200 /tmp/response.txt 2>/dev/null || true
             echo
           done
 
