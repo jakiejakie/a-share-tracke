@@ -1,114 +1,95 @@
-        code = str(item['code'])
+import time
+import random
+import traceback
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from urllib.parse import urlparse
 
+import requests
+import exchange_calendars as xcals
+
+
+TZ = ZoneInfo('Asia/Shanghai')
+
+SESSION = requests.Session()
+SESSION.headers.update({
+    'User-Agent': (
+        'Mozilla/5.0 (X11; Linux x86_64) '
+        'AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+    ),
+    'Accept': 'application/json,text/plain,*/*',
+    'Referer': 'https://xuangutong.com.cn/'
+})
+
+
+class FetchError(Exception):
+    pass
+
+
+# =========================
+# 通用请求
+# =========================
+
+def get_json(url, params=None):
+    last = None
+
+    for attempt in range(3):
         try:
-            lines = fetch_kline(code)
+            with requests.Session() as session:
+                session.headers.update({
+                    'User-Agent': (
+                        'Mozilla/5.0 (X11; Linux x86_64) '
+                        'AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+                    ),
+                    'Accept': 'application/json,text/plain,*/*',
+                    'Connection': 'close'
+                })
 
-            if len(lines) < 21:
-                raise FetchError('有效K线不足21根')
-
-            if lines[-1]['date'] != expected_date:
-                raise FetchError(
-                    f'最新K线日期{lines[-1]["date"]}'
-                    f'非{expected_date}'
+                response = session.get(
+                    url,
+                    params=params,
+                    timeout=(8, 18)
                 )
 
-            close_today = lines[-1]['close']
-            close_previous = lines[-2]['close']
+                response.raise_for_status()
+                try:
+                    obj = response.json()
+                except ValueError as exc:
+                    raise ValueError(
+                        f'HTTP {response.status_code}; '
+                        f'Content-Type={response.headers.get("Content-Type", "")}; '
+                        f'响应摘要={response.text[:200]!r}; JSON解析失败'
+                    ) from exc
 
-            volume_today = lines[-1]['volume']
-            volume_previous = lines[-2]['volume']
+                if not isinstance(obj, dict):
+                    raise ValueError('返回内容不是JSON对象')
 
-            if close_previous <= 0:
-                raise FetchError('前一日收盘价无效')
+                return obj
 
-            if volume_previous <= 0:
-                raise FetchError('前一日成交量为0，无法计算量比')
+        except (requests.RequestException, ValueError) as exc:
+            last = exc
 
-            now = {
-                str(n): ma(lines, n)
-                for n in (5, 10, 20)
-            }
+            if attempt < 2:
+                time.sleep(
+                    2 ** (attempt + 1) + random.uniform(0, 2)
+                )
 
-            prev = {
-                str(n): ma(lines, n, 1)
-                for n in (5, 10, 20)
-            }
+    raise FetchError(
+        f'{urlparse(url).netloc}: '
+        f'3次请求均失败，最后错误：{last}'
+    )
 
-            ma5 = now['5']
-            ma10 = now['10']
-            ma20 = now['20']
 
-            bull_today = ma5 > ma10 > ma20
-            bull_previous = (
-                prev['5'] > prev['10'] > prev['20']
-            )
+# =========================
+# 交易日判断
+# =========================
 
-            ratio = volume_today / volume_previous
+def market_date():
+    today = datetime.now(TZ).date()
+    calendar = xcals.get_calendar('XSHG')
+    return calendar.date_to_session(
+        today.isoformat(), direction='previous'
+    ).date()
 
-            daily_change_pct = (
-                close_today / close_previous - 1
-            ) * 100
 
-            signals = []
-
-            # 信号A：新转多头排列
-            if bull_today and not bull_previous:
-                signals.append('新转多头排列')
-
-            # 信号B：放量，要求量比至少1.5倍
-            if ratio >= 1.5:
-
-                if close_today > close_previous:
-                    direction = '上涨'
-                elif close_today < close_previous:
-                    direction = '下跌'
-                else:
-                    direction = '平盘'
-
-                if ma5 > ma10:
-                    trend = '多头'
-                elif ma5 < ma10:
-                    trend = '空头排列'
-                else:
-                    trend = '均线持平'
-
-                if direction == '上涨':
-                    if trend == '多头':
-                        signals.append('放量上涨·多头')
-                    elif trend == '空头排列':
-                        signals.append('放量反弹·空头排列')
-                    else:
-                        signals.append('放量上涨·均线持平')
-
-                elif direction == '下跌':
-                    if trend == '多头':
-                        signals.append('放量回调·多头排列')
-                    elif trend == '空头排列':
-                        signals.append('放量下跌·空头')
-                    else:
-                        signals.append('放量下跌·均线持平')
-
-                else:
-                    signals.append(
-                        f'放量平盘·{trend}'
-                    )
-
-            result.append({
-                **item,
-                'close': close_today,
-                'previous_close': close_previous,
-                'daily_change_pct': daily_change_pct,
-                'volume_ratio': ratio,
-                'ma_today': now,
-                'ma_previous': prev,
-                'signals': signals
-            })
-
-        except Exception as exc:
-            errors.append(
-                f'{code} {item.get("name", "")}: '
-                f'{type(exc).__name__}: {exc}\n'
-                f'{traceback.format_exc()}'
-            )
-
-    return result, errors
+def plate_market_date():
