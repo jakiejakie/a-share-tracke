@@ -20,31 +20,71 @@ jobs:
       - run: pip install -r requirements.txt
       
       
-      - name: Diagnose market data connectivity
+      
+      - name: Test actual market data APIs
         run: |
-          for host in \
-            api-ddc-wscn.xuangubao.com.cn \
-            flash-api.xuangubao.com.cn \
-            web.ifzq.gtimg.cn \
-            push2.eastmoney.com
-          do
-            echo "========== $host =========="
+          set +e
 
-            echo "--- DNS ---"
-            getent ahosts "$host" || true
+          test_api() {
+            name="$1"
+            shift
 
-            echo "--- HTTPS ---"
+            echo "========== $name =========="
+
             curl -sS -L \
               --connect-timeout 10 \
-              --max-time 20 \
-              -o /tmp/response.txt \
-              -w "HTTP: %{http_code}\nRemote IP: %{remote_ip}\n" \
-              "https://$host/" || true
+              --max-time 25 \
+              -H "User-Agent: Mozilla/5.0" \
+              -H "Referer: https://quote.eastmoney.com/" \
+              "$@" \
+              -o /tmp/api_result.txt \
+              -w "\nHTTP: %{http_code}\nRemote IP: %{remote_ip}\n"
 
-            echo "--- Response ---"
-            head -c 200 /tmp/response.txt 2>/dev/null || true
+            echo "--- Response preview ---"
+            head -c 1200 /tmp/api_result.txt
             echo
-          done
+          }
+
+          # 东方财富：行业板块
+          test_api "Eastmoney Industry" \
+            -G "https://push2.eastmoney.com/api/qt/clist/get" \
+            --data-urlencode "pn=1" \
+            --data-urlencode "pz=5" \
+            --data-urlencode "po=1" \
+            --data-urlencode "np=1" \
+            --data-urlencode "fltt=2" \
+            --data-urlencode "invt=2" \
+            --data-urlencode "fid=f3" \
+            --data-urlencode "fs=m:90+t:2" \
+            --data-urlencode "fields=f12,f14,f3"
+
+          # 东方财富：概念板块
+          test_api "Eastmoney Concept" \
+            -G "https://push2.eastmoney.com/api/qt/clist/get" \
+            --data-urlencode "pn=1" \
+            --data-urlencode "pz=5" \
+            --data-urlencode "po=1" \
+            --data-urlencode "np=1" \
+            --data-urlencode "fltt=2" \
+            --data-urlencode "invt=2" \
+            --data-urlencode "fid=f3" \
+            --data-urlencode "fs=m:90+t:3" \
+            --data-urlencode "fields=f12,f14,f3"
+
+          # 东方财富：贵州茅台日K
+          test_api "Eastmoney Kline" \
+            -G "https://push2his.eastmoney.com/api/qt/stock/kline/get" \
+            --data-urlencode "secid=1.600519" \
+            --data-urlencode "klt=101" \
+            --data-urlencode "fqt=1" \
+            --data-urlencode "lmt=5" \
+            --data-urlencode "fields1=f1,f2,f3,f4,f5,f6" \
+            --data-urlencode "fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61"
+
+          # 腾讯财经：ETF日K
+          test_api "Tencent ETF Kline" \
+            "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510500,day,,,5,qfq"
+
 
       - name: Collect, report, and send email
         id: tracker
