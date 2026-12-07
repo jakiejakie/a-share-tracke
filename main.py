@@ -8,7 +8,16 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from src.collector import market_date,collect_plates,collect_etfs,FetchError
+
+from src.collector import (
+    market_date,
+    plate_market_date,
+    collect_plates,
+    collect_etfs,
+    FetchError
+)
+import exchange_calendars as xcals
+
 from src.report import compare,render
 
 ROOT=Path(__file__).resolve().parent
@@ -125,37 +134,198 @@ def mail(subject, body):
             s.send_message(msg)
 
 
+
 def main():
+    errors = []
+
+    # 1. 使用本地交易日历判断交易日
     try:
-        latest=market_date().isoformat()
+        latest = market_date().isoformat()
     except Exception as e:
-        msg=f'交易日判断接口失败，无法确认是否交易日：{e}。未生成快照，未抓取ETF。'
-        print(msg);mail(f'【A股监控异常】{TODAY}',msg);return 1
-    if latest!=TODAY:
-        print('今日非交易日，跳过本次执行');return 0
-    errors=[]
-    try:tabs,plate_errors=collect_plates();errors.extend(plate_errors)
+        msg = f'交易日历判断失败：{e}'
+        print(msg)
+        mail(f'【A股监控异常】{TODAY}', msg)
+        return 1
+
+    if latest != TODAY:
+        print('今日非交易日，跳过本次执行')
+        return 0
+
+    # 2. 核实选股宝行情日期
+    # 即使失败，也继续执行后续采集
+    plate_date_ok = False
+
+    try:
+        plate_date = plate_market_date().isoformat()
+        plate_date_ok = plate_date == TODAY
+
+        if not plate_date_ok:
+            errors.append(
+                f'选股宝行情日期为{plate_date}，'
+                f'不是今日{TODAY}'
+            )
+
     except Exception as e:
-        tabs={'行业板块':[],'概念板块':[],'风格板块':[]};errors.append(f'板块排名或元数据失败：{e}')
-    etf_config=json.loads((ROOT/'config/etfs.json').read_text(encoding='utf-8'))
-    etfs,etf_errors=collect_etfs(etf_config,TODAY);errors.extend(etf_errors)
-    snapshot={'date':TODAY,'tabs':tabs}
-    complete=not plate_errors if 'plate_errors' in locals() else False
-    complete=complete and all(len(tabs[t])==3 for t in tabs)
+        errors.append(
+            f'选股宝行情日期无法核实：{e}'
+        )
+
+    # 3. 独立采集板块数据
+    tabs = {
+        '行业板块': [],
+        '概念板块': [],
+        '风格板块': []
+    }
+
+    plate_errors = []
+    plate_success = False
+
+    try:
+        tabs, plate_errors = collect_plates()
+        errors.extend(plate_errors)
+        plate_success = True
+
+    except Exception as e:
+        errors.append(f'板块数据采集失败：{e}')
+
+    # 4. 独立采集ETF数据
+    etfs = []
+
+    try:
+        etf_config = json.loads(
+            (ROOT / 'config/etfs.json').read_text(
+                encoding='utf-8'
+            )
+        )
+
+        etfs, etf_errors = collect_etfs(
+            etf_config, TODAY
+        )
+
+        errors.extend(etf_errors)
+
+    except Exception as e:
+        errors.append(f'ETF数据采集失败：{e}')
+
+    # 5. 判断板块快照是否完整
+    snapshot = {
+        'date': TODAY,
+        'tabs': tabs
+    }
+
+    complete = (
+        plate_date_ok
+        and plate_success
+        and not plate_errors
+        and all(
+            len(tabs.get(t, [])) == 3
+            for t in (
+                '行业板块',
+                '概念板块',
+                '风格板块'
+            )
+        )
+    )
+
+    days = [snapshot]
+    hits = []
+    stocks = []
+
+    # 6. 保存快照并进行连续三日判断
     if complete:
-        folder=ROOT/'snapshots';folder.mkdir(exist_ok=True)
-        path=folder/f'{TODAY}.json'
-        path.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        days,hits,stocks=compare(snapshot,folder)
+        folder = ROOT / 'snapshots'
+        folder.mkdir(exist_ok=True)
+
+        path = folder / f'{TODAY}.json'
+
+        path.write_text(
+            json.dumps(
+                snapshot,
+                ensure_ascii=False,
+                indent=2
+            ) + '\n',
+            encoding='utf-8'
+        )
+
+        try:
+            calendar = xcals.get_calendar('XSHG')
+
+            session = calendar.date_to_session(
+                TODAY
+            )
+
+            previous1 = calendar.previous_session(
+                session
+            )
+
+            previous2 = calendar.previous_session(
+                previous1
+            )
+
+            required_dates = [
+                previous2.date().isoformat(),
+                previous1.date().isoformat(),
+                TODAY
+            ]
+
+            missing = [
+                d for d in required_dates
+                if not (folder / f'{d}.json').exists()
+            ]
+
+            if missing:
+                errors.append(
+                    '连续三日历史数据不足，'
+                    '缺少交易日快照：'
+                    + '、'.join(missing)
+                    + '；暂不生成三日信号'
+                )
+            else:
+                days, hits, stocks = compare(
+                    snapshot, folder
+                )
+
+        except Exception as e:
+            errors.append(f'历史数据比较失败：{e}')
+
     else:
-        days=[snapshot];hits=[];stocks=[]
-        errors.append('板块快照不完整：未写入正式历史快照，不能进行可靠三日判断')
-    report=render(snapshot,etfs,errors,days,hits,stocks)
-    out=ROOT/'reports';out.mkdir(exist_ok=True)
-    (out/f'{TODAY}.md').write_text(report,encoding='utf-8')
+        errors.append(
+            '板块数据不完整或日期无法核实：'
+            '未写入正式历史快照，'
+            '不进行连续三日判断。'
+            '板块数据仅供参考，ETF独立计算。'
+        )
+
+    # 7. 生成报告
+    report = render(
+        snapshot,
+        etfs,
+        errors,
+        days,
+        hits,
+        stocks
+    )
+
+    out = ROOT / 'reports'
+    out.mkdir(exist_ok=True)
+
+    (out / f'{TODAY}.md').write_text(
+        report,
+        encoding='utf-8'
+    )
+
     print(report)
-    mail(f'【A股板块+ETF日报】{TODAY}'+('（部分数据异常）' if errors else ''),report)
+
+    # 8. 发送邮件
+    subject = f'【A股板块+ETF日报】{TODAY}'
+
+    if errors:
+        subject += '（部分数据异常）'
+
+    mail(subject, report)
+
     return 0 if not errors else 2
+
 
 if __name__=='__main__':
     try:sys.exit(main())
