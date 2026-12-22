@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-22",
+  "tabs": {
+    "行业板块": [
+      {
+        "plate_id": "BK1341",
+        "plate_name": "房产租赁经纪",
+        "core_avg_pcp": 0.061900000000000004,
+        "constituent_count": 2,
+        "top10_stocks": [
+          {
+            "symbol": "000560",
+            "name": "我爱我家",
+            "change_percent": 0.094
+          },
+          {
+            "symbol": "002285",
+            "name": "世联行",
+            "change_percent": 0.0298
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1583",
+        "plate_name": "零食",
+        "core_avg_pcp": 0.04190000000000001,
+        "constituent_count": 10,
+        "top10_stocks": [
+          {
+            "symbol": "603777",
+            "name": "来伊份",
+            "change_percent": 0.1001
+          },
+          {
+            "symbol": "603719",
+            "name": "良品铺子",
+            "change_percent": 0.0999
+          },
+          {
+            "symbol": "002582",
+            "name": "好想你",
+            "change_percent": 0.061500000000000006
+          },
+          {
+            "symbol": "002991",
+            "name": "甘源食品",
+            "change_percent": 0.0401
+          },
+          {
+            "symbol": "002847",
+            "name": "盐津铺子",
+            "change_percent": 0.0311
+          },
+          {
+            "symbol": "300783",
+            "name": "三只松鼠",
+            "change_percent": 0.031
+          },
+          {
+            "symbol": "003000",
+            "name": "劲仔食品",
+            "change_percent": 0.0223
+          },
+          {
+            "symbol": "603697",
+            "name": "有友食品",
+            "change_percent": 0.0134
+          },
+          {
+            "symbol": "002557",
+            "name": "洽洽食品",
+            "change_percent": 0.0127
+          },
+          {
+            "symbol": "000716",
+            "name": "黑芝麻",
+            "change_percent": 0.0067
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1626",
+        "plate_name": "稀土",
+        "core_avg_pcp": 0.0277,
+        "constituent_count": 4,
+        "top10_stocks": [
+          {
+            "symbol": "600111",
+            "name": "北方稀土",
+            "change_percent": 0.0489
+          },
+          {
+            "symbol": "600259",
+            "name": "中稀有色",
+            "change_percent": 0.041100000000000005
+          },
+          {
+            "symbol": "600392",
+            "name": "盛和资源",
+            "change_percent": 0.0173
+          },
+          {
+            "symbol": "000831",
+            "name": "中国稀土",
+            "change_percent": 0.0036
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1281",
+        "plate_name": "休闲食品",
+        "core_avg_pcp": 0.0255,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1623",
+        "plate_name": "钼",
+        "core_avg_pcp": 0.0222,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1548",
+        "plate_name": "综合电商",
+        "core_avg_pcp": 0.0177,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1576",
+        "plate_name": "调味发酵品Ⅲ",
+        "core_avg_pcp": 0.0176,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1278",
+        "plate_name": "调味发酵品Ⅱ",
+        "core_avg_pcp": 0.0176,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1575",
+        "plate_name": "白酒Ⅲ",
+        "core_avg_pcp": 0.0169,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1277",
+        "plate_name": "白酒Ⅱ",
+        "core_avg_pcp": 0.0169,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      }
+    ],
+    "概念板块": [
+      {
+        "plate_id": "BK0816",
+        "plate_name": "昨日连板",
+        "core_avg_pcp": 0.043899999999999995,
+        "constituent_count": 6,
+        "top10_stocks": [
+          {
+            "symbol": "002501",
+            "name": "*ST利源",
+            "change_percent": 0.10339999999999999
+          },
+          {
+            "symbol": "002368",
+            "name": "太极股份",
+            "change_percent": 0.08380000000000001
+          },
+          {
+            "symbol": "000888",
+            "name": "峨眉山Ａ",
+            "change_percent": 0.048600000000000004
+          },
+          {
+            "symbol": "002724",
+            "name": "海洋王",
+            "change_percent": 0.028999999999999998
+          },
+          {
+            "symbol": "603578",
+            "name": "三星新材",
+            "change_percent": -0.045700000000000005
+          }
+        ],
+        "skipped_no_data": 1
+      },
+      {
+        "plate_id": "BK1051",
+        "plate_name": "昨日连板_含一字",
+        "core_avg_pcp": 0.0385,
+        "constituent_count": 11,
+        "top10_stocks": [
+          {
+            "symbol": "002547",
+            "name": "*ST春兴",
+            "change_percent": 0.10400000000000001
+          },
+          {
+            "symbol": "002501",
+            "name": "*ST利源",
+            "change_percent": 0.10339999999999999
+          },
+          {
+            "symbol": "000573",
+            "name": "粤宏远Ａ",
+            "change_percent": 0.10039999999999999
+          },
+          {
+            "symbol": "000796",
+            "name": "凯撒旅业",
+            "change_percent": 0.09949999999999999
+          },
+          {
+            "symbol": "002368",
+            "name": "太极股份",
+            "change_percent": 0.08380000000000001
+          },
+          {
+            "symbol": "000888",
+            "name": "峨眉山Ａ",
+            "change_percent": 0.048600000000000004
+          },
+          {
+            "symbol": "002724",
+            "name": "海洋王",
+            "change_percent": 0.028999999999999998
+          },
+          {
+            "symbol": "002583",
+            "name": "海能达",
+            "change_percent": -0.0381
+          },
+          {
+            "symbol": "603578",
+            "name": "三星新材",
+            "change_percent": -0.045700000000000005
+          }
+        ],
+        "skipped_no_data": 1
+      },
+      {
+        "plate_id": "BK1675",
+        "plate_name": "历史新高",
+        "core_avg_pcp": 0.014199999999999999,
+        "constituent_count": 4,
+        "top10_stocks": [
+          {
+            "symbol": "601225",
+            "name": "陕西煤业",
+            "change_percent": 0.0177
+          },
+          {
+            "symbol": "600323",
+            "name": "瀚蓝环境",
+            "change_percent": 0.0166
+          },
+          {
+            "symbol": "601298",
+            "name": "青岛港",
+            "change_percent": 0.012199999999999999
+          },
+          {
+            "symbol": "003013",
+            "name": "地铁设计",
+            "change_percent": 0.0104
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1099",
+        "plate_name": "轮毂电机",
+        "core_avg_pcp": 0.011899999999999999,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1145",
+        "plate_name": "机器人执行器",
+        "core_avg_pcp": 0.0118,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0927",
+        "plate_name": "免税概念",
+        "core_avg_pcp": 0.011399999999999999,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1026",
+        "plate_name": "调味品概念",
+        "core_avg_pcp": 0.0101,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0892",
+        "plate_name": "乳业",
+        "core_avg_pcp": 0.0097,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1765",
+        "plate_name": "自由贸易港",
+        "core_avg_pcp": 0.0086,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0950",
+        "plate_name": "草甘膦",
+        "core_avg_pcp": 0.0086,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      }
+    ]
+  }
+}
