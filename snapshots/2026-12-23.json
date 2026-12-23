@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-23",
+  "tabs": {
+    "行业板块": [
+      {
+        "plate_id": "BK1514",
+        "plate_name": "水产养殖",
+        "core_avg_pcp": 0.0351,
+        "constituent_count": 3,
+        "top10_stocks": [
+          {
+            "symbol": "600467",
+            "name": "好当家",
+            "change_percent": 0.10099999999999999
+          },
+          {
+            "symbol": "002069",
+            "name": "獐子岛",
+            "change_percent": 0.0222
+          },
+          {
+            "symbol": "300094",
+            "name": "国联水产",
+            "change_percent": -0.018000000000000002
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1443",
+        "plate_name": "橡胶助剂",
+        "core_avg_pcp": 0.035,
+        "constituent_count": 2,
+        "top10_stocks": [
+          {
+            "symbol": "603650",
+            "name": "彤程新材",
+            "change_percent": 0.073
+          },
+          {
+            "symbol": "300121",
+            "name": "阳谷华泰",
+            "change_percent": -0.003
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1559",
+        "plate_name": "餐饮",
+        "core_avg_pcp": 0.0292,
+        "constituent_count": 4,
+        "top10_stocks": [
+          {
+            "symbol": "605108",
+            "name": "同庆楼",
+            "change_percent": 0.1002
+          },
+          {
+            "symbol": "000721",
+            "name": "西安饮食",
+            "change_percent": 0.0421
+          },
+          {
+            "symbol": "002186",
+            "name": "全 聚 德",
+            "change_percent": 0.0128
+          },
+          {
+            "symbol": "002306",
+            "name": "ST云网",
+            "change_percent": -0.0381
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1356",
+        "plate_name": "其他饰品",
+        "core_avg_pcp": 0.0168,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1260",
+        "plate_name": "渔业",
+        "core_avg_pcp": 0.015300000000000001,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1347",
+        "plate_name": "纺织鞋类制造",
+        "core_avg_pcp": 0.0151,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1609",
+        "plate_name": "城商行Ⅲ",
+        "core_avg_pcp": 0.013999999999999999,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1611",
+        "plate_name": "国有大型银行Ⅲ",
+        "core_avg_pcp": 0.012199999999999999,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1283",
+        "plate_name": "银行",
+        "core_avg_pcp": 0.0118,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0475",
+        "plate_name": "银行Ⅱ",
+        "core_avg_pcp": 0.0118,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      }
+    ],
+    "概念板块": [
+      {
+        "plate_id": "BK1645",
+        "plate_name": "昨日打二板以上表现",
+        "core_avg_pcp": 0.0509,
+        "constituent_count": 4,
+        "top10_stocks": [
+          {
+            "symbol": "000573",
+            "name": "粤宏远Ａ",
+            "change_percent": 0.0993
+          },
+          {
+            "symbol": "002368",
+            "name": "太极股份",
+            "change_percent": 0.0756
+          },
+          {
+            "symbol": "002583",
+            "name": "海能达",
+            "change_percent": 0.0581
+          },
+          {
+            "symbol": "000796",
+            "name": "凯撒旅业",
+            "change_percent": -0.029300000000000003
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1630",
+        "plate_name": "昨日首板",
+        "core_avg_pcp": 0.0225,
+        "constituent_count": 20,
+        "top10_stocks": [
+          {
+            "symbol": "000795",
+            "name": "英洛华",
+            "change_percent": 0.1003
+          },
+          {
+            "symbol": "603696",
+            "name": "安记食品",
+            "change_percent": 0.1003
+          },
+          {
+            "symbol": "002101",
+            "name": "广东鸿图",
+            "change_percent": 0.0999
+          },
+          {
+            "symbol": "002918",
+            "name": "蒙娜丽莎",
+            "change_percent": 0.0998
+          },
+          {
+            "symbol": "301268",
+            "name": "铭利达",
+            "change_percent": 0.087
+          },
+          {
+            "symbol": "603395",
+            "name": "红四方",
+            "change_percent": 0.0698
+          },
+          {
+            "symbol": "603719",
+            "name": "良品铺子",
+            "change_percent": 0.0592
+          },
+          {
+            "symbol": "603196",
+            "name": "璞源材料",
+            "change_percent": 0.0451
+          },
+          {
+            "symbol": "603677",
+            "name": "奇精机械",
+            "change_percent": 0.044800000000000006
+          },
+          {
+            "symbol": "000908",
+            "name": "石药景峰",
+            "change_percent": 0.0425
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1050",
+        "plate_name": "昨日涨停_含一字",
+        "core_avg_pcp": 0.0141,
+        "constituent_count": 36,
+        "top10_stocks": [
+          {
+            "symbol": "002547",
+            "name": "*ST春兴",
+            "change_percent": 0.1014
+          },
+          {
+            "symbol": "000795",
+            "name": "英洛华",
+            "change_percent": 0.1003
+          },
+          {
+            "symbol": "603696",
+            "name": "安记食品",
+            "change_percent": 0.1003
+          },
+          {
+            "symbol": "002101",
+            "name": "广东鸿图",
+            "change_percent": 0.0999
+          },
+          {
+            "symbol": "002918",
+            "name": "蒙娜丽莎",
+            "change_percent": 0.0998
+          },
+          {
+            "symbol": "000573",
+            "name": "粤宏远Ａ",
+            "change_percent": 0.0993
+          },
+          {
+            "symbol": "301268",
+            "name": "铭利达",
+            "change_percent": 0.087
+          },
+          {
+            "symbol": "603395",
+            "name": "红四方",
+            "change_percent": 0.0698
+          },
+          {
+            "symbol": "603719",
+            "name": "良品铺子",
+            "change_percent": 0.0592
+          },
+          {
+            "symbol": "603196",
+            "name": "璞源材料",
+            "change_percent": 0.0451
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1784",
+        "plate_name": "中韩自贸区",
+        "core_avg_pcp": 0.011000000000000001,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0872",
+        "plate_name": "青蒿素",
+        "core_avg_pcp": 0.0092,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0815",
+        "plate_name": "昨日涨停",
+        "core_avg_pcp": 0.0084,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0718",
+        "plate_name": "证金持股",
+        "core_avg_pcp": 0.0055000000000000005,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1051",
+        "plate_name": "昨日连板_含一字",
+        "core_avg_pcp": 0.0049,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1640",
+        "plate_name": "价值股",
+        "core_avg_pcp": 0.004,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1636",
+        "plate_name": "红利破净股",
+        "core_avg_pcp": 0.0038,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      }
+    ]
+  }
+}
