@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-31",
+  "tabs": {
+    "行业板块": [
+      {
+        "plate_id": "BK1448",
+        "plate_name": "横向通用软件",
+        "core_avg_pcp": 0.11539999999999999,
+        "constituent_count": 41,
+        "top10_stocks": [
+          {
+            "symbol": "300768",
+            "name": "迪普科技",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688561",
+            "name": "奇安信-U",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688651",
+            "name": "盛邦安全",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688435",
+            "name": "英方软件",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688031",
+            "name": "星环科技-U",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688030",
+            "name": "山石网科",
+            "change_percent": 0.1998
+          },
+          {
+            "symbol": "688201",
+            "name": "ST信安",
+            "change_percent": 0.1932
+          },
+          {
+            "symbol": "688023",
+            "name": "安恒信息",
+            "change_percent": 0.19039999999999999
+          },
+          {
+            "symbol": "688692",
+            "name": "达梦数据",
+            "change_percent": 0.19030000000000002
+          },
+          {
+            "symbol": "688244",
+            "name": "永信至诚",
+            "change_percent": 0.16670000000000001
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0737",
+        "plate_name": "软件开发",
+        "core_avg_pcp": 0.0767,
+        "constituent_count": 141,
+        "top10_stocks": [
+          {
+            "symbol": "920207",
+            "name": "众诚科技",
+            "change_percent": 0.29969999999999997
+          },
+          {
+            "symbol": "300768",
+            "name": "迪普科技",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688561",
+            "name": "奇安信-U",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688651",
+            "name": "盛邦安全",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688435",
+            "name": "英方软件",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688031",
+            "name": "星环科技-U",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688030",
+            "name": "山石网科",
+            "change_percent": 0.1998
+          },
+          {
+            "symbol": "688201",
+            "name": "ST信安",
+            "change_percent": 0.1932
+          },
+          {
+            "symbol": "688023",
+            "name": "安恒信息",
+            "change_percent": 0.19039999999999999
+          },
+          {
+            "symbol": "688692",
+            "name": "达梦数据",
+            "change_percent": 0.19030000000000002
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1615",
+        "plate_name": "铜",
+        "core_avg_pcp": 0.0682,
+        "constituent_count": 16,
+        "top10_stocks": [
+          {
+            "symbol": "603993",
+            "name": "洛阳钼业",
+            "change_percent": 0.1003
+          },
+          {
+            "symbol": "603979",
+            "name": "金诚信",
+            "change_percent": 0.1001
+          },
+          {
+            "symbol": "601168",
+            "name": "西部矿业",
+            "change_percent": 0.0999
+          },
+          {
+            "symbol": "000737",
+            "name": "北方铜业",
+            "change_percent": 0.09960000000000001
+          },
+          {
+            "symbol": "600362",
+            "name": "江西铜业",
+            "change_percent": 0.0956
+          },
+          {
+            "symbol": "600711",
+            "name": "盛屯矿业",
+            "change_percent": 0.0873
+          },
+          {
+            "symbol": "000630",
+            "name": "铜陵有色",
+            "change_percent": 0.0775
+          },
+          {
+            "symbol": "000878",
+            "name": "云南铜业",
+            "change_percent": 0.0735
+          },
+          {
+            "symbol": "300697",
+            "name": "电工合金",
+            "change_percent": 0.0728
+          },
+          {
+            "symbol": "002203",
+            "name": "海亮材料",
+            "change_percent": 0.0641
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1296",
+        "plate_name": "视频媒体",
+        "core_avg_pcp": 0.0617,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1207",
+        "plate_name": "计算机",
+        "core_avg_pcp": 0.061,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1447",
+        "plate_name": "垂直应用软件",
+        "core_avg_pcp": 0.0608,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1548",
+        "plate_name": "综合电商",
+        "core_avg_pcp": 0.0538,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1444",
+        "plate_name": "IT服务Ⅲ",
+        "core_avg_pcp": 0.0519,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1238",
+        "plate_name": "IT服务Ⅱ",
+        "core_avg_pcp": 0.0519,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1446",
+        "plate_name": "其他计算机设备",
+        "core_avg_pcp": 0.0492,
+        "constituent_count": 495,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      }
+    ],
+    "概念板块": [
+      {
+        "plate_id": "BK0885",
+        "plate_name": "VPN",
+        "core_avg_pcp": 0.09380000000000001,
+        "constituent_count": 19,
+        "top10_stocks": [
+          {
+            "symbol": "300768",
+            "name": "迪普科技",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688158",
+            "name": "优刻得-W",
+            "change_percent": 0.1999
+          },
+          {
+            "symbol": "688030",
+            "name": "山石网科",
+            "change_percent": 0.1998
+          },
+          {
+            "symbol": "300454",
+            "name": "深信服",
+            "change_percent": 0.1566
+          },
+          {
+            "symbol": "688168",
+            "name": "安博通",
+            "change_percent": 0.1564
+          },
+          {
+            "symbol": "300311",
+            "name": "任子行",
+            "change_percent": 0.1252
+          },
+          {
+            "symbol": "300921",
+            "name": "南凌科技",
+            "change_percent": 0.1176
+          },
+          {
+            "symbol": "002212",
+            "name": "天融信",
+            "change_percent": 0.09970000000000001
+          },
+          {
+            "symbol": "300352",
+            "name": "ST信源",
+            "change_percent": 0.0904
+          },
+          {
+            "symbol": "002439",
+            "name": "启明星辰",
+            "change_percent": 0.07139999999999999
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1047",
+        "plate_name": "数据安全",
+        "core_avg_pcp": 0.08990000000000001,
+        "constituent_count": 75,
+        "top10_stocks": [
+          {
+            "symbol": "300768",
+            "name": "迪普科技",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688561",
+            "name": "奇安信-U",
+            "change_percent": 0.20010000000000003
+          },
+          {
+            "symbol": "688651",
+            "name": "盛邦安全",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688435",
+            "name": "英方软件",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688031",
+            "name": "星环科技-U",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688030",
+            "name": "山石网科",
+            "change_percent": 0.1998
+          },
+          {
+            "symbol": "688201",
+            "name": "ST信安",
+            "change_percent": 0.1932
+          },
+          {
+            "symbol": "688023",
+            "name": "安恒信息",
+            "change_percent": 0.19039999999999999
+          },
+          {
+            "symbol": "688244",
+            "name": "永信至诚",
+            "change_percent": 0.16670000000000001
+          },
+          {
+            "symbol": "688489",
+            "name": "三未信安",
+            "change_percent": 0.1605
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1075",
+        "plate_name": "电子身份证",
+        "core_avg_pcp": 0.08460000000000001,
+        "constituent_count": 38,
+        "top10_stocks": [
+          {
+            "symbol": "688651",
+            "name": "盛邦安全",
+            "change_percent": 0.2
+          },
+          {
+            "symbol": "688262",
+            "name": "国芯科技",
+            "change_percent": 0.1999
+          },
+          {
+            "symbol": "688201",
+            "name": "ST信安",
+            "change_percent": 0.1932
+          },
+          {
+            "symbol": "688489",
+            "name": "三未信安",
+            "change_percent": 0.1605
+          },
+          {
+            "symbol": "300311",
+            "name": "任子行",
+            "change_percent": 0.1252
+          },
+          {
+            "symbol": "300579",
+            "name": "数字认证",
+            "change_percent": 0.1144
+          },
+          {
+            "symbol": "300188",
+            "name": "国投智能",
+            "change_percent": 0.10640000000000001
+          },
+          {
+            "symbol": "002528",
+            "name": "*ST英飞",
+            "change_percent": 0.1009
+          },
+          {
+            "symbol": "003040",
+            "name": "楚天龙",
+            "change_percent": 0.1001
+          },
+          {
+            "symbol": "000948",
+            "name": "南天信息",
+            "change_percent": 0.1
+          }
+        ],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1132",
+        "plate_name": "MLOps概念",
+        "core_avg_pcp": 0.0827,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0655",
+        "plate_name": "网络安全",
+        "core_avg_pcp": 0.07719999999999999,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0897",
+        "plate_name": "IPv6",
+        "core_avg_pcp": 0.0745,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1013",
+        "plate_name": "华为欧拉",
+        "core_avg_pcp": 0.0736,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1129",
+        "plate_name": "数字水印",
+        "core_avg_pcp": 0.0712,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK1781",
+        "plate_name": "华为鲲鹏",
+        "core_avg_pcp": 0.0704,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      },
+      {
+        "plate_id": "BK0883",
+        "plate_name": "数字货币",
+        "core_avg_pcp": 0.0689,
+        "constituent_count": 576,
+        "top10_stocks": [],
+        "skipped_no_data": 0
+      }
+    ]
+  }
+}
